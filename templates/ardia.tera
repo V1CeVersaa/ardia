@@ -1,0 +1,114 @@
+---
+whiskers:
+  version: "^2.10.0"
+  matrix:
+    - night: [frappe, macchiato, mocha]
+  filename: "themes/{{ night }}/catppuccin.json"
+accent: lavender
+---
+{#- Run `whiskers templates/ardia.tera` from the repository root.
+    Append `--overrides '{"accent":"mauve"}'` to change the accent. -#}
+{%- macro colors(flavor) -%}
+{%- set c = flavor.colors -%}
+{%- set dark = flavor.dark -%}
+{%- set tint = c[accent].hex -%}
+{%- set border = c.overlay1.hex ~ if(cond=dark, t="4d", f="45") -%}
+{%- set hover = tint ~ if(cond=dark, t="1f", f="20") -%}
+{%- set pressed = tint ~ if(cond=dark, t="38", f="33") -%}
+{%- set selected = tint ~ if(cond=dark, t="30", f="29") -%}
+{%- set raised = if(cond=dark, t=c.surface0.hex, f=c.base.hex) -%}
+{%- set shadow = if(cond=dark, t=tint ~ "1a", f=c.subtext0.hex ~ "24") -%}
+{# Pale Latte accents work as tints but need a darker fill behind light labels. -#}
+{%- set on_fill = if(cond=dark, t=c.crust.hex, f=c.base.hex) -%}
+{
+    "accent": "#{{ tint }}",
+    "card": "#{{ c.base.hex }}{{ if(cond=dark, t="c2", f="cf") }}",
+    "cardEdge": "#{{ border }}",
+    "divider": "#{{ c.overlay1.hex }}40",
+    "textPrimary": "#{{ c.text.hex }}",
+    "textTab": "#{{ c.text.hex }}",
+    "textSecondary": "#{{ c.subtext1.hex }}",
+    "textTertiary": "#{{ c.subtext0.hex }}",
+    "icon": "#{{ c.subtext1.hex }}",
+    "iconDisabled": "#{{ c.overlay0.hex }}ab",
+    "mark": "#{{ c.text.hex }}",
+    "placeholder": "#{{ c.subtext1.hex }}",
+    "tabHover": "#{{ hover }}",
+    "tabPressed": "#{{ pressed }}",
+    "tabSelected": "#{{ raised }}ec",
+    "tabSelectedText": "#{{ c.text.hex }}",
+    "tabSelectedBorder": ["#{{ tint }}63", "#{{ tint }}38"],
+    "tabSelectedShadow": "#{{ shadow }}",
+    "pinnedResting": "#{{ c.base.hex }}61",
+    "pinnedRestingStroke": "#{{ border }}",
+    "pinnedSelectedFill": "#{{ raised }}e0",
+    "pinnedSelectedRim": "#{{ tint }}99",
+    "pinnedSelectedOutline": "#{{ tint }}80",
+    "toolbarHover": "#{{ hover }}",
+    "toolbarPressed": "#{{ pressed }}",
+    "urlPill": "#{{ c.base.hex }}91",
+    "faviconTile": "#{{ c.overlay1.hex }}30",
+    "dropZoneFill": "#{{ pressed }}",
+    "panel": "#{{ c.base.hex }}",
+    "panelBorder": "#{{ border }}",
+    "scrim": "#{{ if(cond=dark, t=c.crust.hex, f=c.text.hex) }}66",
+    "ntpBarSolid": "#{{ c.base.hex }}",
+    "ntpBarBorder": "#{{ tint }}52",
+    "rowSelected": "#{{ selected }}",
+    "rowHover": "#{{ hover }}",
+    "commandBarSelected": "#{{ selected }}",
+    "commandBarHover": "#{{ hover }}",
+    "selection": "#{{ tint }}50",
+    "chipFill": "#{{ c.overlay1.hex }}18",
+    "chipBorder": "#{{ border }}",
+    "chipText": "#{{ c.subtext1.hex }}",
+    "goButton": "#{{ if(cond=dark, t=tint, f=c.text.hex) }}",
+    "goButtonHover": "#{{ if(cond=dark, t=c.text.hex, f=c.subtext1.hex) }}",
+    "goButtonPressed": "#{{ if(cond=dark, t=c.blue.hex, f=c.mauve.hex) }}",
+    "goButtonIdle": "#{{ c.overlay1.hex }}20",
+    "onPrimary": "#{{ on_fill }}",
+    "popoverFill": "#{{ c.base.hex }}f7",
+    "popoverTint": "#{{ c.mantle.hex }}bf",
+    "popoverBorder": "#{{ border }}",
+    "popoverRowPressed": "#{{ pressed }}",
+    "promptFill": "#{{ c.overlay1.hex }}18",
+    "promptFillHover": "#{{ hover }}",
+    "promptFillPressed": "#{{ pressed }}",
+    "tooltipFill": "#{{ c.mantle.hex }}",
+    "tooltipRing": "#{{ border }}",
+    "tooltipText": "#{{ c.text.hex }}",
+    "hudCloseFill": "#{{ c.crust.hex }}b3",
+    "hudCloseHover": "#{{ c.surface0.hex }}",
+    "hudCloseBorder": "#{{ border }}",
+    "hudCloseGlyph": "#{{ c.text.hex }}",
+    "groupFill": "#{{ c.base.hex }}35",
+    "groupBorder": "#{{ c.overlay1.hex }}27",
+    "control": "#{{ raised }}",
+    "controlHover": "#{{ hover }}",
+    "controlPressed": "#{{ pressed }}",
+    "controlBorder": "#{{ border }}",
+    "field": "#{{ c.mantle.hex }}",
+    "fieldBorder": "#{{ border }}",
+    "toggleOff": "#{{ c.surface1.hex }}",
+    "switchOff": "#{{ c.surface1.hex }}",
+    "knobBorder": "#{{ border }}",
+    "ringRadioFill": "#{{ raised }}",
+    "ringRadioBorder": "#{{ c.overlay1.hex }}",
+    "ringRadioOn": "#{{ c.text.hex }}",
+    "formAccent": "#{{ if(cond=dark, t=tint, f=c.mauve.hex) }}",
+    "formAccentPressed": "#{{ if(cond=dark, t=c.blue.hex, f=c.text.hex) }}",
+    "onAccent": "#{{ on_fill }}",
+    "destructive": "#{{ c.red.hex }}",
+    "warning": "#{{ c.yellow.hex }}",
+    "success": "#{{ c.green.hex }}",
+    "done": "#{{ c.mauve.hex }}",
+    "searchFlash": "#{{ pressed }}",
+    "badgeFill": "#{{ c.overlay1.hex }}33",
+    "progressTrack": "#{{ c.surface1.hex }}",
+    "toastFill": "#{{ c.mantle.hex }}f2"
+  }
+{%- endmacro -%}
+{
+  "light": {{ self::colors(flavor=flavors.latte) }},
+  "dark": {{ self::colors(flavor=flavors[night]) }}
+}
